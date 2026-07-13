@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blackwood & Sons — Book a Chair</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161310;
+    --surface:#211d19;
+    --surface-raised:#2b2621;
+    --cream:#f2e9da;
+    --cream-dim:#c9beac;
+    --brass:#b6893f;
+    --brass-bright:#d3a75a;
+    --razor-red:#8c3a32;
+    --line:#3a332c;
+    --radius:2px;
+    --serif:'Fraunces', serif;
+    --sans:'Work Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---------- Barber pole stripe signature ---------- */
+  .pole-rule{
+    height:6px;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--razor-red) 0px, var(--razor-red) 10px,
+      var(--cream) 10px, var(--cream) 20px,
+      var(--brass) 20px, var(--brass) 30px
+    );
+    opacity:.9;
+  }
+
+  header{
+    padding:28px 6vw 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom:1px solid var(--line);
+  }
+  .brand-name{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:26px;
+    letter-spacing:.5px;
+  }
+  .brand-name span{color:var(--brass-bright);font-style:italic;font-weight:400;}
+  .brand-sub{
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    margin-top:4px;
+  }
+  header nav a{
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--cream-dim);
+    border-bottom:1px solid transparent;
+    padding-bottom:3px;
+    transition:border-color .2s, color .2s;
+  }
+  header nav a:hover{color:var(--cream);border-color:var(--brass);}
+
+  .hero{
+    padding:64px 6vw 56px;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(34px,5vw,58px);
+    line-height:1.04;
+    margin:0 0 18px;
+  }
+  .hero h1 em{color:var(--brass-bright);font-style:italic;}
+  .hero p{
+    color:var(--cream-dim);
+    font-size:16px;
+    line-height:1.6;
+    max-width:44ch;
+    margin:0 0 26px;
+  }
+  .hero-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--brass);
+    color:var(--ink);
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    padding:14px 26px;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:background .2s, transform .2s;
+  }
+  .hero-cta:hover{background:var(--brass-bright);transform:translateY(-1px);}
+
+  .hero-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:24px;
+    position:relative;
+  }
+  .hero-card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;height:5px;
+    background:repeating-linear-gradient(-45deg,var(--razor-red) 0 8px,var(--cream) 8px 16px,var(--brass) 16px 24px);
+  }
+  .hero-card .label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brass-bright);margin-bottom:10px;}
+  .hero-card .stat{font-family:var(--serif);font-size:38px;font-weight:600;}
+  .hero-card .stat-sub{color:var(--cream-dim);font-size:13px;margin-top:6px;}
+  .hero-card hr{border:none;border-top:1px solid var(--line);margin:18px 0;}
+  .hero-card .next-slot{font-size:13px;color:var(--cream-dim);}
+  .hero-card .next-slot b{color:var(--cream);}
+
+  /* ---------- Booking widget ---------- */
+  #booking{
+    padding:10px 6vw 90px;
+  }
+  .section-eyebrow{
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--brass-bright);
+    margin-bottom:8px;
+  }
+  .section-title{
+    font-family:var(--serif);
+    font-size:32px;
+    font-weight:600;
+    margin:0 0 30px;
+  }
+
+  .steps-track{
+    display:flex;
+    gap:2px;
+    margin-bottom:36px;
+  }
+  .steps-track .seg{
+    flex:1;
+    height:4px;
+    background:var(--line);
+    transition:background .3s;
+  }
+  .steps-track .seg.done{
+    background:repeating-linear-gradient(-45deg,var(--razor-red) 0 6px,var(--cream) 6px 12px,var(--brass) 12px 18px);
+  }
+  .steps-labels{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--cream-dim);
+    margin-bottom:40px;
+  }
+  .steps-labels span.active{color:var(--brass-bright);}
+
+  .panel{display:none;}
+  .panel.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .grid-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+  }
+  .pick-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:18px;
+    cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .pick-card:hover{border-color:var(--brass);}
+  .pick-card.selected{
+    border-color:var(--brass-bright);
+    background:var(--surface-raised);
+    box-shadow:inset 3px 0 0 var(--brass-bright);
+  }
+  .pick-card .name{font-family:var(--serif);font-size:19px;font-weight:600;}
+  .pick-card .meta{color:var(--cream-dim);font-size:13px;margin-top:6px;}
+  .pick-card .price{color:var(--brass-bright);font-weight:600;margin-top:12px;font-size:15px;}
+  .pick-card .barber-face{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--surface-raised);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:600;color:var(--brass-bright);
+    margin-bottom:10px;
+  }
+
+  .cal-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  @media (max-width:760px){.cal-wrap{grid-template-columns:1fr;} .hero{grid-template-columns:1fr;}}
+
+  .cal-nav{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+  }
+  .cal-nav button{
+    background:none;border:1px solid var(--line);color:var(--cream);
+    width:30px;height:30px;cursor:pointer;font-size:14px;
+  }
+  .cal-nav button:hover{border-color:var(--brass);}
+  .cal-month{font-family:var(--serif);font-size:17px;}
+  .cal-dow{
+    display:grid;grid-template-columns:repeat(7,1fr);
+    font-size:11px;color:var(--cream-dim);text-align:center;margin-bottom:6px;letter-spacing:1px;
+  }
+  .cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .cal-day{
+    aspect-ratio:1;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid transparent;
+    font-size:13px;
+    cursor:pointer;
+    color:var(--cream-dim);
+    background:var(--surface);
+  }
+  .cal-day.disabled{opacity:.25;cursor:not-allowed;}
+  .cal-day.available{color:var(--cream);}
+  .cal-day.available:hover{border-color:var(--brass);}
+  .cal-day.selected{background:var(--brass);color:var(--ink);font-weight:600;}
+  .cal-day.empty{visibility:hidden;}
+
+  .slots{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .slot-btn{
+    padding:10px 6px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--cream-dim);
+    font-size:13px;
+    cursor:pointer;
+  }
+  .slot-btn:hover{border-color:var(--brass);}
+  .slot-btn.selected{background:var(--brass);color:var(--ink);border-color:var(--brass);font-weight:600;}
+  .slot-btn.taken{opacity:.25;cursor:not-allowed;text-decoration:line-through;}
+  .slots-title{font-size:13px;color:var(--cream-dim);margin-bottom:12px;}
+  .slots-title b{color:var(--cream);}
+
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-row.full{grid-template-columns:1fr;}
+  label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--cream-dim);margin-bottom:6px;}
+  input,textarea{
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--cream);
+    padding:12px;
+    font-family:var(--sans);
+    font-size:14px;
+  }
+  input:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:1px;}
+
+  .nav-buttons{display:flex;justify-content:space-between;margin-top:34px;}
+  .btn{
+    padding:13px 24px;
+    font-size:13px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    border-radius:var(--radius);
+  }
+  .btn-primary{background:var(--brass);color:var(--ink);}
+  .btn-primary:hover{background:var(--brass-bright);}
+  .btn-primary:disabled{background:var(--line);color:var(--cream-dim);cursor:not-allowed;}
+  .btn-ghost{background:none;color:var(--cream-dim);border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--brass);color:var(--cream);}
+
+  /* ---------- Ticket confirmation ---------- */
+  .ticket{
+    max-width:480px;
+    margin:0 auto;
+    background:var(--surface);
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .ticket-top{
+    padding:30px 30px 20px;
+    border-bottom:2px dashed var(--line);
+    position:relative;
+  }
+  .ticket-top::before,.ticket-top::after{
+    content:'';position:absolute;bottom:-9px;width:18px;height:18px;background:var(--ink);border-radius:50%;
+  }
+  .ticket-top::before{left:-9px;}
+  .ticket-top::after{right:-9px;}
+  .ticket-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brass-bright);margin-bottom:10px;}
+  .ticket-title{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:4px;}
+  .ticket-sub{color:var(--cream-dim);font-size:13px;}
+  .ticket-body{padding:26px 30px 30px;}
+  .ticket-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .ticket-line span:first-child{color:var(--cream-dim);}
+  .ticket-line:last-child{border-bottom:none;}
+  .ticket-code{
+    text-align:center;margin-top:22px;font-family:var(--serif);letter-spacing:6px;font-size:18px;color:var(--brass-bright);
+  }
+
+  footer{
+    text-align:center;padding:30px 6vw 40px;color:var(--cream-dim);font-size:12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand-name">Blackwood <span>&</span> Sons</div>
+    <div class="brand-sub">Barbershop · Est. Demo</div>
+  </div>
+  <nav><a href="#booking">Book a chair</a></nav>
+</header>
+
+<div class="pole-rule"></div>
+
+<section class="hero">
+  <div>
+    <h1>Sharp cuts.<br>No waiting <em>rooms</em>.</h1>
+    <p>Pick your service, your barber, and a time that works — book straight from the chair we're sitting you in. No calls, no hold music.</p>
+    <button class="hero-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book your slot →</button>
+  </div>
+  <div class="hero-card">
+    <div class="label">Live availability</div>
+    <div class="stat" id="heroCount">—</div>
+    <div class="stat-sub">open slots this week</div>
+    <hr>
+    <div class="next-slot">Next opening: <b id="heroNext">—</b></div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="section-eyebrow">Reserve your chair</div>
+  <div class="section-title">Book an appointment</div>
+
+  <div class="steps-track">
+    <div class="seg" data-seg="1"></div>
+    <div class="seg" data-seg="2"></div>
+    <div class="seg" data-seg="3"></div>
+    <div class="seg" data-seg="4"></div>
+  </div>
+  <div class="steps-labels">
+    <span data-label="1">1 · Service</span>
+    <span data-label="2">2 · Barber</span>
+    <span data-label="3">3 · Date & time</span>
+    <span data-label="4">4 · Your details</span>
+  </div>
+
+  <!-- STEP 1: SERVICE -->
+  <div class="panel active" id="panel-1">
+    <div class="grid-cards" id="serviceGrid"></div>
+    <div class="nav-buttons">
+      <span></span>
+      <button class="btn btn-primary" id="toStep2" disabled onclick="goTo(2)">Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: BARBER -->
+  <div class="panel" id="panel-2">
+    <div class="grid-cards" id="barberGrid"></div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="goTo(1)">Back</button>
+      <button class="btn btn-primary" id="toStep3" disabled onclick="goTo(3)">Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: DATE & TIME -->
+  <div class="panel" id="panel-3">
+    <div class="cal-wrap">
+      <div>
+        <div class="cal-nav">
+          <button onclick="shiftMonth(-1)">‹</button>
+          <div class="cal-month" id="calMonth"></div>
+          <button onclick="shiftMonth(1)">›</button>
+        </div>
+        <div class="cal-dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+      <div>
+        <div class="slots-title" id="slotsTitle">Pick a date to see open times</div>
+        <div class="slots" id="slotsGrid"></div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="goTo(2)">Back</button>
+      <button class="btn btn-primary" id="toStep4" disabled onclick="goTo(4)">Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: DETAILS -->
+  <div class="panel" id="panel-4">
+    <div class="form-row">
+      <div><label>First name</label><input id="fName" placeholder="Sam"></div>
+      <div><label>Last name</label><input id="lName" placeholder="Rivera"></div>
+    </div>
+    <div class="form-row">
+      <div><label>Phone</label><input id="fPhone" placeholder="(555) 010-0199"></div>
+      <div><label>Email</label><input id="fEmail" placeholder="sam@email.com"></div>
+    </div>
+    <div class="form-row full">
+      <div><label>Notes for your barber (optional)</label><textarea id="fNotes" rows="3" placeholder="Skin fade, keep the top length..."></textarea></div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-ghost" onclick="goTo(3)">Back</button>
+      <button class="btn btn-primary" onclick="confirmBooking()">Confirm appointment</button>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div class="panel" id="panel-confirm">
+    <div class="ticket">
+      <div class="ticket-top">
+        <div class="ticket-eyebrow">Appointment confirmed</div>
+        <div class="ticket-title" id="tkName">—</div>
+        <div class="ticket-sub" id="tkService">—</div>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-line"><span>Barber</span><span id="tkBarber">—</span></div>
+        <div class="ticket-line"><span>Date</span><span id="tkDate">—</span></div>
+        <div class="ticket-line"><span>Time</span><span id="tkTime">—</span></div>
+        <div class="ticket-line"><span>Duration</span><span id="tkDuration">—</span></div>
+        <div class="ticket-line"><span>Price</span><span id="tkPrice">—</span></div>
+        <div class="ticket-code" id="tkCode">—</div>
+      </div>
+    </div>
+    <div class="nav-buttons" style="justify-content:center;">
+      <button class="btn btn-ghost" onclick="resetAll()">Book another</button>
+    </div>
+  </div>
+</section>
+
+<div class="pole-rule"></div>
+<footer>Blackwood & Sons Barbershop — demo booking flow, built to slot into your existing site. No real appointments are made here.</footer>
+
+<script>
+const SERVICES = [
+  {id:'cut', name:'Classic Haircut', meta:'30 min', price:35},
+  {id:'beard', name:'Beard Trim', meta:'15 min', price:20},
+  {id:'shave', name:'Hot Towel Shave', meta:'45 min', price:45},
+  {id:'combo', name:'Cut & Shave Combo', meta:'60 min', price:60},
+];
+const BARBERS = [
+  {id:'any', name:'First Available', meta:'Fastest booking'},
+  {id:'marcus', name:'Marcus', meta:'Fades · Tapers'},
+  {id:'dante', name:'Dante', meta:'Classic cuts · Shaves'},
+  {id:'theo', name:'Theo', meta:'Beards · Design work'},
+];
+
+let state = {service:null, barber:null, date:null, time:null};
+let calRef = new Date();
+let bookedSlots = {}; // dateStr -> set of taken times, generated deterministically per date
+
+function seededRandom(str){
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; }
+  return function(){ h = (h*1103515245 + 12345) >>> 0; return (h % 1000)/1000; };
+}
+
+function renderServices(){
+  const grid = document.getElementById('serviceGrid');
+  grid.innerHTML = SERVICES.map(s=>`
+    <div class="pick-card" data-id="${s.id}" onclick="selectService('${s.id}')">
+      <div class="name">${s.name}</div>
+      <div class="meta">${s.meta}</div>
+      <div class="price">$${s.price}</div>
+    </div>`).join('');
+}
+function renderBarbers(){
+  const grid = document.getElementById('barberGrid');
+  grid.innerHTML = BARBERS.map(b=>`
+    <div class="pick-card" data-id="${b.id}" onclick="selectBarber('${b.id}')">
+      <div class="barber-face">${b.name[0]}</div>
+      <div class="name">${b.name}</div>
+      <div class="meta">${b.meta}</div>
+    </div>`).join('');
+}
+
+function selectService(id){
+  state.service = SERVICES.find(s=>s.id===id);
+  document.querySelectorAll('#serviceGrid .pick-card').forEach(c=>c.classList.toggle('selected', c.dataset.id===id));
+  document.getElementById('toStep2').disabled = false;
+}
+function selectBarber(id){
+  state.barber = BARBERS.find(b=>b.id===id);
+  document.querySelectorAll('#barberGrid .pick-card').forEach(c=>c.classList.toggle('selected', c.dataset.id===id));
+  document.getElementById('toStep3').disabled = false;
+}
+
+function goTo(step){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+step).classList.add('active');
+  document.querySelectorAll('.seg').forEach(s=>{
+    s.classList.toggle('done', parseInt(s.dataset.seg) < step || (parseInt(s.dataset.seg)===step));
+  });
+  document.querySelectorAll('.steps-labels span').forEach(s=>{
+    s.classList.toggle('active', parseInt(s.dataset.label)===step);
+  });
+  if(step===3) renderCalendar();
+}
+
+function fmtDateKey(d){ return d.toISOString().slice(0,10); }
+
+function renderCalendar(){
+  const monthEl = document.getElementById('calMonth');
+  const daysEl = document.getElementById('calDays');
+  monthEl.textContent = calRef.toLocaleString('default',{month:'long', year:'numeric'});
+  const year = calRef.getFullYear(), month = calRef.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const startOffset = firstDay.getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+  const maxDate = new Date(today); maxDate.setDate(maxDate.getDate()+21);
+
+  let html = '';
+  for(let i=0;i<startOffset;i++) html += '<div class="cal-day empty"></div>';
+  for(let d=1; d<=daysInMonth; d++){
+    const dateObj = new Date(year, month, d);
+    dateObj.setHours(0,0,0,0);
+    const key = fmtDateKey(dateObj);
+    const isPast = dateObj < today;
+    const isTooFar = dateObj > maxDate;
+    const isSunday = dateObj.getDay()===0;
+    const disabled = isPast || isTooFar || isSunday;
+    const isSelected = state.date === key;
+    html += `<div class="cal-day ${disabled?'disabled':'available'} ${isSelected?'selected':''}"
+      ${disabled?'':`onclick="selectDate('${key}')"`}>${d}</div>`;
+  }
+  daysEl.innerHTML = html;
+}
+
+function shiftMonth(dir){
+  calRef.setMonth(calRef.getMonth()+dir);
+  renderCalendar();
+}
+
+function selectDate(key){
+  state.date = key;
+  state.time = null;
+  document.getElementById('toStep4').disabled = true;
+  renderCalendar();
+  renderSlots(key);
+}
+
+function generateSlotsForDate(key){
+  if(bookedSlots[key]) return bookedSlots[key];
+  const rand = seededRandom(key + (state.barber?state.barber.id:''));
+  const taken = new Set();
+  const hours = [9,9.5,10,10.5,11,11.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5];
+  hours.forEach(h=>{ if(rand() < 0.35) taken.add(h); });
+  bookedSlots[key] = taken;
+  return taken;
+}
+
+function hourToLabel(h){
+  const hour = Math.floor(h);
+  const min = h % 1 === 0.5 ? '30' : '00';
+  const period = hour >= 12 ? 'PM' : 'AM';
+  const displayHour = hour > 12 ? hour-12 : hour;
+  return `${displayHour}:${min} ${period}`;
+}
+
+function renderSlots(key){
+  const grid = document.getElementById('slotsGrid');
+  const title = document.getElementById('slotsTitle');
+  const dateObj = new Date(key+'T00:00:00');
+  title.innerHTML = `Open times on <b>${dateObj.toLocaleDateString('default',{weekday:'long', month:'short', day:'numeric'})}</b>`;
+  const taken = generateSlotsForDate(key);
+  const hours = [9,9.5,10,10.5,11,11.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5];
+  grid.innerHTML = hours.map(h=>{
+    const isTaken = taken.has(h);
+    const isSelected = state.time === h;
+    return `<button class="slot-btn ${isTaken?'taken':''} ${isSelected?'selected':''}"
+      ${isTaken?'disabled':`onclick="selectTime(${h})"`}>${hourToLabel(h)}</button>`;
+  }).join('');
+}
+
+function selectTime(h){
+  state.time = h;
+  renderSlots(state.date);
+  document.getElementById('toStep4').disabled = false;
+}
+
+function updateHeroStats(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  let count = 0, nextLabel = null;
+  for(let i=0;i<7;i++){
+    const d = new Date(today); d.setDate(d.getDate()+i);
+    if(d.getDay()===0) continue;
+    const key = fmtDateKey(d);
+    const taken = generateSlotsForDate(key);
+    const hours = [9,9.5,10,10.5,11,11.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5];
+    const open = hours.filter(h=>!taken.has(h));
+    count += open.length;
+    if(!nextLabel && open.length>0){
+      nextLabel = `${d.toLocaleDateString('default',{weekday:'short'})}, ${hourToLabel(open[0])}`;
+    }
+  }
+  document.getElementById('heroCount').textContent = count;
+  document.getElementById('heroNext').textContent = nextLabel || '—';
+}
+
+function confirmBooking(){
+  const fName = document.getElementById('fName').value.trim() || 'Guest';
+  const lName = document.getElementById('lName').value.trim();
+  const dateObj = new Date(state.date+'T00:00:00');
+  document.getElementById('tkName').textContent = `${fName} ${lName}`.trim();
+  document.getElementById('tkService').textContent = state.service.name;
+  document.getElementById('tkBarber').textContent = state.barber.name;
+  document.getElementById('tkDate').textContent = dateObj.toLocaleDateString('default',{weekday:'long', month:'long', day:'numeric'});
+  document.getElementById('tkTime').textContent = hourToLabel(state.time);
+  document.getElementById('tkDuration').textContent = state.service.meta;
+  document.getElementById('tkPrice').textContent = '$'+state.service.price;
+  document.getElementById('tkCode').textContent = 'BW-' + Math.random().toString(36).slice(2,7).toUpperCase();
+
+  // mark slot taken
+  bookedSlots[state.date].add(state.time);
+
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-confirm').classList.add('active');
+  document.querySelectorAll('.seg').forEach(s=>s.classList.add('done'));
+}
+
+function resetAll(){
+  state = {service:null, barber:null, date:null, time:null};
+  document.getElementById('toStep2').disabled = true;
+  document.getElementById('toStep3').disabled = true;
+  document.getElementById('toStep4').disabled = true;
+  document.querySelectorAll('.pick-card').forEach(c=>c.classList.remove('selected'));
+  ['fName','lName','fPhone','fEmail','fNotes'].forEach(id=>document.getElementById(id).value='');
+  goTo(1);
+  updateHeroStats();
+}
+
+renderServices();
+renderBarbers();
+updateHeroStats();
+</script>
+
+</body>
+</html>
